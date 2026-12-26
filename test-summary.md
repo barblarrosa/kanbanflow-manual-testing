@@ -47,7 +47,7 @@ WIP limits, subtasks and other task details, premium features, other browsers, m
 
 ## Conclusion
 
-The task management flow worked as described in the requirements. This result covers one browser, one day and a small scope, so it does not mean the app has no bugs.
+The task management flow worked as described in the requirements. This result covers one browser (Brave), and a small scope, so it does not mean the app has no bugs.
 
 ## What I would test next
 
