@@ -1,84 +1,58 @@
-# Test Plan: KanbanFlow (Web)
+# Test Plan: KanbanFlow task management
 
 Author: Barbara Larrosa
-Version: 1.0, October 2026
+Version: 1.1, December 2026
+
+This is a practice project for my QA portfolio. It was not requested by KanbanFlow or any client.
 
 ## Objective
 
-Check that the two core flows of KanbanFlow work as a user would expect, find defects in them, and document the results so anyone can repeat them.
-
-## Application under test
-
-KanbanFlow (kanbanflow.com), a web-based kanban board. Tested on the free plan with my own account.
-
-## Test basis
-
-KanbanFlow has no public requirements document. Expected results are based on:
-
-1. KanbanFlow's official feature and help pages.
-2. What the interface tells the user: labels, limits, and error messages.
-
-When the expected behavior is unclear, I record it as an open question, not as a bug.
+Check that a user can create, edit, move and delete tasks in KanbanFlow (kanbanflow.com, free plan), and report any defects so that anyone can reproduce them.
 
 ## Scope
 
-In scope:
+In scope: the 8 requirements in [requirements.md](requirements.md). Moving a task to Done is covered as part of moving.
 
-- Task management: create, edit, move, and complete a task, including subtasks.
-- WIP limits: set a limit on a column and check behavior under, at, and over the limit.
-
-Out of scope:
-
-- Premium-only features, timers and Pomodoro statistics, integrations, and the API.
-- Account sign-up, login, and billing.
-- Mobile, other browsers, performance, security, and accessibility testing.
-- Automation.
+Out of scope: WIP limits, subtasks, other task details (members, labels, due dates, time estimates, comments, attachments), timers, premium features, integrations, API, login and billing, mobile, other browsers, performance, security, accessibility and automation.
 
 ## Approach
 
-- Functional testing, positive and negative.
-- Field validation with equivalence partitioning and boundary value analysis.
-- One timeboxed exploratory session on the same two flows.
-- Retest of every bug I report.
+- Manual functional testing with 10 to 12 test cases: positive, negative and boundary.
+- Each test case has a Requirement ID and an expected result written before execution.
+- Optional 30-minute exploratory session on the same flows.
+- Every bug is reproduced a second time before I report it.
 
-All testing is manual, uses normal user actions on my own account, and stays within KanbanFlow's Terms of Service. Anything that looks like a security issue is reported privately to the vendor and kept out of this repository.
+## Environment and test data
 
-## Environment
-
-- Google Chrome (latest stable) on desktop. The exact browser version and operating system are recorded in each bug report.
-- Test data: invented task names and descriptions only, such as "Test task 01". No personal data in test data or screenshots.
+- Brave 1.101.68 on Windows 11 Pro 26H2 (build 26300.10253).
+- My own free account and a test board with the columns To-do, This week, In progress and Done.
+- Invented data only. Personal data is hidden in screenshots.
 
 ## Entry criteria
 
-- Free account active.
-- KanbanFlow's Terms of Service reviewed.
-- Test cases written, with expected results, before execution starts.
+- Test account and board are ready.
+- KanbanFlow's Terms of Service are reviewed.
+- Test cases are written.
 
 ## Exit criteria
 
-- Every test case executed and marked Pass, Fail, or Blocked.
-- Every failed test case linked to a bug report.
-- Every bug retested at least once.
-- Numbers in the test summary match the test case files.
+- Every test case is marked Pass, Fail or Blocked.
+- Every failed test case is linked to a bug report.
+- Numbers in the test summary match the results.
 
-## Defect reporting
+## Bug reports
 
-Each bug gets its own file in `bugs/` with steps, expected and actual results, environment, and evidence.
+Each bug has steps, expected and actual result, environment, evidence, severity and priority.
 
-Severity (impact on the user):
-
-- High: a core action cannot be completed.
-- Medium: a core action works but gives a wrong result or needs a workaround.
-- Low: a cosmetic issue or unclear message.
-
-Priority (how soon it should be fixed) is High, Medium, or Low, with a one-line reason in each report.
+- High: a core action cannot be completed, or data is lost.
+- Medium: a core action gives a wrong result or needs a workaround.
+- Low: cosmetic issue or unclear message.
 
 ## Deliverables
 
-Test plan, test cases, exploratory session notes, bug reports with evidence, and a test summary.
+Requirements, test plan, test cases with results, bug reports, test summary and README.
 
 ## Risks
 
-- No official requirements. Mitigation: expected results come only from the official pages and on-screen text, as described under Test basis.
-- The app or free plan may change during the project. Mitigation: each execution and bug report records the date tested.
-- Single tester. Mitigation: the exploratory session covers paths the scripted cases miss.
+- No official requirements. Assumptions are marked, and unclear behavior is recorded as an open question.
+- The app may change during testing. The test date is recorded with the results.
