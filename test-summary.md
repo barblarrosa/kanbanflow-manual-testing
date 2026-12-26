@@ -39,7 +39,7 @@ Creating, editing, moving and deleting tasks in KanbanFlow (free plan), based on
 - A name made only of spaces is rejected, both when creating and when editing.
 - A 300-character name was saved and shown in full. I did not look for the maximum length.
 - The empty name message is different when creating and when editing. Both are clear, so it is an observation and not a bug.
-- The delete confirmation is longer for tasks in Done than in other columns.
+- Deleting always asks for confirmation. Tasks in Done show a longer "Please read" message about auto-archiving; other columns show a short one.
 
 ## Not tested
 
