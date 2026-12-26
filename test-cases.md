@@ -4,22 +4,24 @@ Author: Barbara Larrosa
 
 Practice project for my QA portfolio. Requirements are in [requirements.md](requirements.md). "Assumption" means the expected result is not confirmed yet.
 
-Test date: not run yet
+Test date: 2026-12-26. Environment: see [test-plan.md](test-plan.md). Result: 12 passed, 0 failed.
+
+Screenshots are in the [evidence](evidence/) folder, named by test case ID.
 
 | ID | Title | Requirement | Type | Result |
 |----|-------|-------------|------|--------|
-| TC-01 | Create a task with a valid name | REQ-01 | Positive | Not run |
-| TC-02 | Create a task with an empty name | REQ-02 | Negative | Not run |
-| TC-03 | Create a task with a name made only of spaces | REQ-02 | Boundary | Not run |
-| TC-04 | Create a task with a 1-character name | REQ-01 | Boundary | Not run |
-| TC-05 | Create a task with a 300-character name | REQ-01 | Boundary | Not run |
-| TC-06 | Create a task with a color and a description | REQ-03 | Positive | Not run |
-| TC-07 | Edit a task name and save | REQ-04 | Positive | Not run |
-| TC-08 | Edit a task name and cancel | REQ-04 | Negative | Not run |
-| TC-09 | Move a task with the Move button | REQ-05 | Positive | Not run |
-| TC-10 | Drag a task to Done | REQ-06 | Positive | Not run |
-| TC-11 | Cancel a task deletion | REQ-07 | Negative | Not run |
-| TC-12 | Delete a task | REQ-08 | Positive | Not run |
+| TC-01 | Create a task with a valid name | REQ-01 | Positive | Pass |
+| TC-02 | Create a task with an empty name | REQ-02 | Negative | Pass |
+| TC-03 | Create a task with a name made only of spaces | REQ-02 | Boundary | Pass |
+| TC-04 | Create a task with a 1-character name | REQ-01 | Boundary | Pass |
+| TC-05 | Create a task with a 300-character name | REQ-01 | Boundary | Pass |
+| TC-06 | Create a task with a color and a description | REQ-03 | Positive | Pass |
+| TC-07 | Edit a task name and save | REQ-04 | Positive | Pass |
+| TC-08 | Edit a task name and cancel | REQ-04 | Negative | Pass |
+| TC-09 | Move a task with the Move button | REQ-05 | Positive | Pass |
+| TC-10 | Drag a task to Done | REQ-06 | Positive | Pass |
+| TC-11 | Cancel a task deletion | REQ-07 | Negative | Pass |
+| TC-12 | Delete a task | REQ-08 | Positive | Pass |
 
 ## TC-01: Create a task with a valid name
 
@@ -110,7 +112,7 @@ Steps:
 5. Click Save & close.
 6. Reload the page (F5) and open the task.
 
-Expected result: The task keeps the selected color and the exact description. (Assumption)
+Expected result: The task keeps the selected color and the exact description. (Assumption, confirmed in execution)
 
 ## TC-07: Edit a task name and save
 
@@ -125,7 +127,7 @@ Steps:
 3. Click SAVE.
 4. Reload the page (F5).
 
-Expected result: The task is named `TC07 New name` before and after the reload. (Reload: assumption)
+Expected result: The task is named `TC07 New name` before and after the reload. (Reload: assumption, confirmed in execution)
 
 ## TC-08: Edit a task name and cancel
 
@@ -140,7 +142,7 @@ Steps:
 3. Click CANCEL.
 4. Reload the page (F5).
 
-Expected result: The task is still named `TC08 Original name`. (Assumption)
+Expected result: The task is still named `TC08 Original name`. (Assumption, confirmed in execution)
 
 ## TC-09: Move a task with the Move button
 
@@ -182,7 +184,7 @@ Steps:
 2. Click Delete.
 3. In the confirmation message, click Cancel.
 
-Expected result: A confirmation message was shown before anything was deleted. The task is still in To-do. (Confirmation outside Done: assumption)
+Expected result: A confirmation message was shown before anything was deleted. The task is still in To-do. (Confirmation outside Done: assumption, confirmed in execution)
 
 ## TC-12: Delete a task
 
@@ -198,3 +200,9 @@ Steps:
 4. Reload the page (F5).
 
 Expected result: The task is removed and does not come back after the reload.
+
+## Execution notes
+
+- TC-03: a name made only of spaces is rejected with the message "You have to enter a name for the task".
+- TC-05: all 300 characters were saved and shown. No length limit was found at 300.
+- TC-11 and TC-12: outside Done the message is "Are you sure you want to delete the task?". In Done the app shows a longer message about auto-archiving.

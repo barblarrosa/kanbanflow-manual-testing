@@ -6,11 +6,14 @@ Practice project for my QA portfolio: manual functional testing of task manageme
 
 - [requirements.md](requirements.md): 8 requirements and open questions.
 - [test-plan.md](test-plan.md): scope, approach, environment, criteria and bug reporting.
-- [test-cases.md](test-cases.md): 12 test cases linked to the requirements.
+- [test-cases.md](test-cases.md): 12 test cases linked to the requirements, with results.
+- [exploratory-notes.md](exploratory-notes.md): short exploratory session.
+- [bug-reports.md](bug-reports.md): defects found.
+- [evidence](evidence/): screenshots.
 
 ## Status
 
-Requirements, test plan and test cases are done. Execution is next, then bug reports and a test summary.
+Testing was run on 2026-12-26: 12 of 12 test cases passed and no defects were found. The test summary is next.
 
 ## Author
 
