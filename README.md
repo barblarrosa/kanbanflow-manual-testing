@@ -6,10 +6,11 @@ Practice project for my QA portfolio: manual functional testing of task manageme
 
 - [requirements.md](requirements.md): 8 requirements and open questions.
 - [test-plan.md](test-plan.md): scope, approach, environment, criteria and bug reporting.
+- [test-cases.md](test-cases.md): 12 test cases linked to the requirements.
 
 ## Status
 
-Requirements and test plan are done. Test cases are next, then execution, bug reports and a test summary.
+Requirements, test plan and test cases are done. Execution is next, then bug reports and a test summary.
 
 ## Author
 
